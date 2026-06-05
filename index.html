@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Go To-Do List</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 400px; margin: 40px auto; }
+        li { margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <h1>My Tasks</h1>
+    <ul id="taskList"></ul>
+
+    <script>
+        // This JavaScript calls the Go API you built!
+        fetch('/todos')
+            .then(response => response.json())
+            .then(todos => {
+                const list = document.getElementById('taskList');
+                if (!todos || todos.length === 0) {
+                    list.innerHTML = "<li>No tasks yet!</li>";
+                    return;
+                }
+                todos.forEach(todo => {
+                    const item = document.createElement('li');
+                    const status = todo.completed ? "✅" : "❌";
+                    item.innerText = `${status} ${todo.task}`;
+                    list.appendChild(item);
+                });
+            });
+    </script>
+</body>
+</html>
